@@ -23,6 +23,6 @@ Some cells read previously generated files, including processed AnnData objects,
 
 - Use a Python 3 Jupyter kernel. Core packages include Scanpy, AnnData, NumPy, pandas, SciPy, Matplotlib and seaborn. The study used Scanpy 1.9.3.
 - Individual sections also use Scrublet, harmonypy, Palantir, Mellon, scVelo, CellRank, decoupler, COSG, scvi-tools, SEACells and pySCENIC. See the imports in each notebook and [utils.py](src/utils.py) for additional dependencies.
-- Both notebooks import a local module named `read_io` that is not included in this repository. The preprocessing notebook calls `read_C4_mtx` and `read_gem`. Supply compatible readers on the Python path or adapt the loading cells to your data. Python names are case-sensitive. If your reader defines `read_c4_mtx`, import it as `read_C4_mtx`.
+- [read_io.py](src/read_io.py) provides readers for C4 count matrices, GEM and GEF files. It imports [utils.py](src/utils.py) and requires pandarallel, h5py, Numba and Shapely in addition to the core packages. The name `read_C4_mtx` used in the preprocessing notebook is an alias for `read_c4_mtx`.
 
 The notebooks preserve the original analysis cells. Saved outputs and execution counts have been cleared. The notebooks have not been rerun in a clean environment.
